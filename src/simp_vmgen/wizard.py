@@ -97,7 +97,11 @@ def _ask_distro(
 ) -> tuple[str, Distro]:
     while True:
         name = _ask_choice(
-            "Distro", ("ubuntu", "alpine"), args.distro or "ubuntu", input_fn, output_fn
+            "Distro",
+            ("ubuntu", "alpine", "openeuler"),
+            args.distro or "ubuntu",
+            input_fn,
+            output_fn,
         )
         try:
             return name, load_distro(name)
@@ -253,8 +257,9 @@ def run_wizard(
         result.release = release
         break
 
+    default_arch = args.arch if args.arch in distro.architectures else distro.architectures[0]
     while True:
-        arch = _ask("Architecture", args.arch, input_fn)
+        arch = _ask("Architecture", default_arch, input_fn)
         if arch in distro.architectures:
             result.arch = arch
             break

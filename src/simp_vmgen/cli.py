@@ -116,9 +116,18 @@ def _add_new(subparsers: argparse._SubParsersAction) -> None:
     p.add_argument("directory", nargs="?", default=".", metavar="DIR")
     p.add_argument("--name", dest="project_name", metavar="NAME", help="project/hostname name")
     p.add_argument("-i", "--interactive", action="store_true", help="interactive wizard")
-    p.add_argument("--distro", metavar="NAME", help="distro name (ubuntu, alpine)")
+    p.add_argument(
+        "--distro",
+        metavar="NAME",
+        help="distro name (ubuntu, alpine, openeuler)",
+    )
     p.add_argument("--release", metavar="VERSION", help="distro release")
-    p.add_argument("--arch", default="x86_64", metavar="ARCH")
+    p.add_argument(
+        "--arch",
+        default="x86_64",
+        metavar="ARCH",
+        help="target architecture (x86_64, aarch64)",
+    )
     p.add_argument("--mem", default=None, metavar="SIZE")
     p.add_argument("--cpus", default=None, type=int, metavar="N")
     p.add_argument("--disk", default=None, metavar="SIZE")
@@ -247,7 +256,12 @@ def _add_new(subparsers: argparse._SubParsersAction) -> None:
     )
     p.add_argument("--kernel-initrd", metavar="PATH")
     p.add_argument("--kernel-append", metavar="ARGS")
-    p.add_argument("--rootfs", default="busybox", metavar="NAME")
+    p.add_argument(
+        "--rootfs",
+        default="busybox",
+        metavar="NAME",
+        help="kernel rootfs plugin (busybox, alpine, none)",
+    )
     p.add_argument(
         "--force",
         action="store_true",

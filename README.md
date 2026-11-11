@@ -9,7 +9,7 @@ Generate reproducible QEMU lab environments from a small TOML project file.
 It intentionally covers simple workflows:
 
 - cloud-image VMs with cloud-init, SSH, serial and 9p shares
-- Ubuntu and Alpine guests
+- Ubuntu, Alpine and openEuler guests
 - kernel source fetch/build from a version or commit
 - booting an existing `bzImage` / `vmlinuz` / `vmlinux`
 - a busybox initramfs rootfs for kernel experiments
@@ -19,7 +19,7 @@ replacement for tools such as `virtme-ng`.
 
 ## Status
 
-Usable for cloud-image labs, Alpine/Ubuntu experiments, custom kernel builds
+Usable for cloud-image labs, Ubuntu/Alpine/openEuler experiments, custom kernel builds
 and existing kernel artifacts. See [AGENTS.md](AGENTS.md) for architecture and
 development guidance, [docs/configuration.md](docs/configuration.md) for the
 full config reference, and [CHANGELOG.md](CHANGELOG.md) for release history.

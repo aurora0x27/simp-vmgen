@@ -277,9 +277,9 @@ SIMP_VMGEN_SLOW=1 uv run pytest -m slow
 SIMP_VMGEN_INSTALL_TEST=1 uv run pytest -m install
 ```
 
-- Golden tests: `tests/golden/ubuntu`, `tests/golden/alpine`
+- Golden tests: `tests/golden/ubuntu`, `tests/golden/alpine`, `tests/golden/openeuler`
 - QEMU argv snapshots: `tests/golden/qemu`
-- Slow tests boot real Alpine guests and a host kernel artifact.
+- Slow tests boot real Alpine/openEuler guests and a host kernel artifact.
 - Install test builds a wheel and installs it into an isolated `uv tool` dir.
 
 When templates or QEMU argv change, update the corresponding golden files.
